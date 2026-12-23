@@ -257,7 +257,7 @@ $extraRowDef
             </Grid.RowDefinitions>
 
             <!-- Title Bar -->
-            <Border Grid.Row="0" Background="$titleBg" CornerRadius="8,8,0,0" Padding="20,15">
+            <Border x:Name="TitleBar" Grid.Row="0" Background="$titleBg" CornerRadius="8,8,0,0" Padding="20,15">
                 <Grid>
                     <TextBlock x:Name="TitleText"
                               FontSize="16"
@@ -333,6 +333,12 @@ $buttonsXaml
         try {
             $reader = New-Object System.Xml.XmlNodeReader([xml]$xaml)
             $window = [Windows.Markup.XamlReader]::Load($reader)
+
+            # Enable window drag from anywhere on the window background
+            $window.Add_MouseLeftButtonDown({
+                param($s, $e)
+                $s.DragMove()
+            })
 
             # Set Title
             $titleText = $window.FindName("TitleText")
